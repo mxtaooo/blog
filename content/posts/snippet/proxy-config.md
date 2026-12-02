@@ -3,9 +3,9 @@ title: 代理配置
 description: 网络代理服务配置
 author: mxtao
 categories: ["snippet"]
-tags: ["clash", "mihomo", "nginx"]
+tags: ["clash", "mihomo", "nginx", "xray"]
 date: 2025-12-12
-modified: 2026-01-09 10:00:00
+modified: 2026-12-02 10:00:00
 ---
 
 ## 数据链路
@@ -76,6 +76,133 @@ proxy-groups:
 
 ## 服务端配置
 
+> 服务器端的入口，反向代理常规站点、应用服务及网络代理服务等。
+
+```conf
+map $http_connection $connection_upgrade {
+  "~*Upgrade" $http_connection;
+  default keep-alive;
+}
+server {
+    # 监听443端口，启用SSL加密，启用HTTP2(以支持gRPC)
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    # 服务器名称
+    server_name <server-name>;
+    # SSL证书配置
+    ssl_certificate     /path/to/cert.pem;
+    ssl_certificate_key /path/to/cert.key;
+    # 常规站点配置
+    location / {
+        add_header Content-Type 'text/plain; charset=utf-8';
+        return 200 'hello, this is my site';
+    }
+    # WebSocket入口
+    location /<websocket-path>/ {
+        # [可选]简单鉴权，校验请求头中的静态令牌
+        if ($http_x_token != "<X-Token>") {
+            return 403;
+        }
+        proxy_pass         http://127.0.0.1:10800;  # 转发到后端服务
+        proxy_http_version 1.1;
+        proxy_set_header   Upgrade $http_upgrade;
+        proxy_set_header   Connection $connection_upgrade;
+        proxy_set_header   Host $host;
+        proxy_set_header   X-Forwarded-For $remote_addr;  # 记录客户端地址，转发给后端服务
+        proxy_cache_bypass $http_upgrade; # 请求中包含`Upgrade`头时跳过缓存，直接从后端获取数据
+        # 读写后端的超时时间，适用于长连接
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s; 
+        proxy_buffering    off;   # 关闭代理缓冲。收到后端数据立即转发给客户端，不攒缓冲区，降低实时通信延迟。
+    }
+    # gRPC入口
+    location /<grpc-service-name>/ {
+        # [可选]简单鉴权，校验请求头中的静态令牌
+        if ($http_x_token != "<X-Token>") {
+            return 403;
+        }
+        grpc_pass        grpc://127.0.0.1:10801;  # 转发到后端服务
+        grpc_set_header   X-Forwarded-For $remote_addr; # 记录客户端地址，转发给后端服务
+        # 读写后端的超时时间，适用于长连接
+        grpc_read_timeout 3600s;
+        grpc_send_timeout 3600s;
+    }
+}
+```
+
+> 网络代理服务，基于Xray
+```jsonc
+{
+  // 日志配置
+  "log": {
+    "access": "/var/log/xray/access.log",
+    "error": "/var/log/xray/error.log",
+    "logLevel": "warning"
+  },
+  // 流量入口，只接收本机反向代理服务转发过来的数据
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10800,
+      "protocol": "vless",
+      "settings": {
+        "users": [
+          {
+            "id": "<user-uuid>"
+          }
+        ],
+        "decryption": "none"  // 链路安全由SSL保证，协议本身不再加密数据
+      },
+      "streamSettings": {
+        "method": "websocket",
+        "wsSettings": {
+          "path": "/<websocket-path>/"
+        },
+        "sockopt": {
+          // 从请求头中获取客户端真实地址
+          "trustedXForwardedFor": [
+            "X-Forwarded-For"
+          ]
+        }
+      }
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10801,
+      "protocol": "vless",
+      "settings": {
+        "users": [
+          {
+            "id": "<user-uuid>"
+          }
+        ],
+        "decryption": "none"  // 链路安全由SSL保证，协议本身不再加密数据
+      },
+      "streamSettings": {
+        "method": "grpc",
+        "grpcSettings": {
+          "serviceName": "/<grpc-service-name>/"
+        },
+        "sockopt": {
+          // 从请求头中获取客户端真实地址
+          "trustedXForwardedFor": [
+            "X-Forwarded-For"
+          ]
+        }
+      }
+    }
+  ],
+  // 流量出口，直接连接
+  "outbounds": [
+    {
+      "protocol": "freedom"
+    }
+  ]
+}
+```
+
+> [已弃用]网络代理服务，基于Mihomo
 ```yaml
 # 代理服务端，以直连模式运行
 mode: direct
@@ -98,45 +225,6 @@ listeners:
     grpc-service-name: <grpc-server-name>
 ```
 
-```conf
-# SSL证书配置
-ssl_certificate     /path/to/cert.pem;
-ssl_certificate_key /path/to/cert.key;
-
-map $http_connection $connection_upgrade {
-  "~*Upgrade" $http_connection;
-  default keep-alive;
-}
-
-server {
-    # 监听443端口，启用SSL加密，启用HTTP2(以支持gRPC)
-    listen 443 ssl;
-    listen [::]:443 ssl;
-    http2 on;
-    # 服务器名称
-    server_name <server-name>;
-    # 常规站点配置
-    location / {
-        add_header Content-Type 'text/plain; charset=utf-8';
-        return 200 'hello, this is my site';
-    }
-    # 反向代理WebSocket
-    location /<websocket-path>/ {
-        proxy_http_version 1.1;
-        proxy_set_header   Upgrade $http_upgrade;
-        proxy_set_header   Connection $connection_upgrade;
-        proxy_set_header   Host $host;
-        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header   X-Forwarded-Proto $scheme;
-        proxy_cache_bypass $http_upgrade;
-        proxy_pass         http://127.0.0.1:10800;
-    }
-    # 反向代理gRPC
-    location /<grpc-server-name>/ {
-        grpc_pass        grpc://127.0.0.1:10800;
-    }
-}
-```
 
 ## 其他配置(客户端规则)
 
