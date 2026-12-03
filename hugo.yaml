@@ -1,164 +1,119 @@
-## 用命令行参数配置baseUrl
-baseurl: https://example.com/
-theme: hugo-theme-stack
+baseURL: https://blog.mxtao.top
+theme: PaperMod
 title: boboboker~
-copyright: all rights reserved.
+copyright: © [mxtao](mailto:mxtao@foxmail.com) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-languageCode: zh-cn
-DefaultContentLanguage: zh-cn
-hasCJKLanguage: true
-languages:
-  zh-cn:
-    languageName: 简体中文
-    timeZone: Asia/Shanghai
+enableRobotsTXT: true
+enableEmoji: true
+
+mainsections: 
+  - posts
+
+minify:
+  disableXML: true
+  minifyOutput: true
 
 pagination:
   pagerSize: 10
 
+defaultContentLanguage: zh
+hasCJKLanguage: true
+languages:
+  zh:
+    label: 简体中文
+    timeZone: Asia/Shanghai
+    weight: 1
+
+outputFormats:
+  llms:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+    - llms
+
 params:
-  mainSections:
-    - posts
-  featuredImageField: image
-  rssFullContent: true
-  favicon: /favicon.ico
-  footer:
-    since: 2025
-    customText: >
-      网站&nbsp;<a href="https://github.com/mxtaooo/blog-hugo" target="_blank"><b>源代码</b></a>&nbsp;
-      存储于&nbsp;<a href="https://github.com" target="_blank">GitHub</a>
-      <br/>
-      文章评论由&nbsp;<a href="https://github.com/mxtaooo/blog/discussions/categories/announcements" target="_blank"><b>Discussions</b></a>
-      &nbsp;&amp;&nbsp;<a href="https://github.com/giscus/giscus" target="_blank"><b>giscus</b></a>&nbsp;提供支持
-  dateFormat:
-    published: 2006-01-02
-    lastUpdated: 2006-01-02 15:04
-  sidebar:
-    emoji: 😜
-    subtitle: 风月好看，人间浪漫。
-    avatar:
-      enabled: true
-      local: true
-      src: images/avatar.png
-  article:
-    math: true
-    toc: true
-    readingTime: true
-    license:
-      enabled: true
-      default: 作品采用 [**知识共享许可协议 署名-非商业性使用-相同方式共享 4.0 (CC BY-NC-SA 4.0)**](https://creativecommons.org/licenses/by-nc-sa/4.0/) 进行许可。
-  comments:
-    enabled: true
-    provider: giscus
-    giscus:
-      repo: mxtaooo/blog
-      repoID: R_kgDOOfcrgw
-      category: Announcements
-      categoryID: DIC_kwDOOfcrg84Cp0Ld
-      mapping: title
-      strict: 0
-      reactionsEnabled: 1
-      emitMetadata: 0
-      inputPosition: bottom
-      lightTheme: light
-      darkTheme: gruvbox_dark
-      # darkTheme: noborder_gray
-      lang: zh-CN
-      loading: lazy
-  widgets:
-    homepage:
-      - type: search
-      - type: categories
-        params:
-          limit: 10
-      - type: tag-cloud
-        params:
-          limit: 10
-      - type: archives
-        params:
-          limit: 5
-    page:
-      - type: search
-      - type: toc
-  opengraph:
-    twitter:
-      # Your Twitter username
-      site:
-      # Available values: summary, summary_large_image
-      card: summary_large_image
-  defaultImage:
-    opengraph:
-      enabled: false
-      local: false
-      src:
-  colorScheme:
-    toggle: true
-    default: auto
-  imageProcessing:
-    cover:
-      enabled: true
-    content:
-      enabled: true
+  env: production
+  DateFormat: 2006-01-02
+  defaultTheme: light
+  disableThemeToggle: true
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  UseHugoToc: true
+  disableSpecial1stPost: false
+  disableScrollToTop: false
+  comments: false
+  hidemeta: false
+  hideSummary: false
+  showtoc: true
+  tocopen: false
+
+  label:
+    text: boboboker~
+
+  homeInfoParams:
+    Title: 某些碎碎念 😜
+    Content: |
+      许久不见，甚是想念。<br/>
+      风月好看，人间浪漫。
+
+  socialIcons:
+    - name: github
+      url: https://github.com/mxtaooo
+    - name: email
+      url: mailto:mxtao@foxmail.com
+
+  editPost:
+    URL: https://github.com/mxtaooo/blog/tree/deploy/content
+    Text: 编辑
+    appendFilePath: true
+
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    ignoreLocation: true
+    threshold: 0.4
+    minMatchCharLength: 2
+    limit: 10
+    keys: ["title", "permalink", "summary", "content"]
 
 menu:
   main:
   - name: 首页
     pageRef: /
     weight: 1
-    params: 
-      icon: home
   - name: 搜索
     pageRef: /search
     weight: 2
-    params: 
-      icon: search
-  - name: 分类
-    pageRef: /categories
-    weight: 3
-    params: 
-      icon: categories
-  - name: 标签
-    pageRef: /tags
-    weight: 4
-    params: 
-      icon: tag
+  # - name: 分类
+  #   pageRef: /categories
+  #   weight: 3
+  # - name: 标签
+  #   pageRef: /tags
+  #   weight: 4
   - name: 归档
     pageRef: /archives
     weight: 5
-    params: 
-      icon: archives
   - name: 关于
     pageRef: /about
     weight: 6
-    params: 
-      icon: user
   - name: 链接
     pageRef: /links
     weight: 7
-    params: 
-      icon: link
-  social:
-    - identifier: github
-      name: GitHub
-      url: https://github.com/mxtaooo
-      params:
-        icon: brand-github
-    - identifier: mail
-      name: Mail
-      url: mailto:mxtao@foxmail.com
-      params:
-        icon: mail
 
-related:
-  includeNewer: true
-  threshold: 60
-  toLower: false
-  indices:
-    - name: tags
-      weight: 100
-    - name: categories
-      weight: 200
-
-## 将图片目录挂载到static(网站根目录)，网页(URL引用)和Markdown(文件系统引用)都能正确读取图片
+## 将图片目录挂载到网站根，确保页面引用和本地文件编辑时都能正确读取图片
 module:
   mounts:
   - source: static
