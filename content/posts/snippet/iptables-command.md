@@ -6,6 +6,7 @@ categories: ["snippet"]
 tags: ["iptables"]
 date: 2025-04-25
 modified: 2025-12-08 10:00:00
+mermaid: true
 ---
 
 > 假定客户端`1.2.3.4`访问服务`5.6.7.8:5678`，标记端口`1234`

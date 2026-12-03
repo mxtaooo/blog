@@ -6,6 +6,7 @@ categories: ["snippet"]
 tags: ["clash", "mihomo", "nginx", "xray"]
 date: 2025-12-12
 modified: 2026-12-02 10:00:00
+mermaid: true
 ---
 
 ## 数据链路

@@ -5,6 +5,7 @@ author: mxtao
 categories: ["language"]
 tags: ["generic", "higher kinded type", "scala", "haskell"]
 date: 2020-05-28
+math: true
 ---
 
 # Higher Kinded Type - 高阶类类型

@@ -3,7 +3,11 @@ title: 链接
 description: 厉害的大佬&有趣的项目&很好的博客
 date: 2025-04-25
 modified: 2025-05-06 16:30:00
-readingTime: false
+hideMeta: true
+ShowBreadCrumbs: false
+ShowShareButtons: false
+showtoc: false
+license: false
 comments: false
 ---
 

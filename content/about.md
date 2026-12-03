@@ -1,7 +1,10 @@
 ---
 title: 关于
 date: 2025-05-01
-readingTime: false
+hideMeta: true
+ShowBreadCrumbs: false
+ShowShareButtons: false
+showtoc: false
 license: false
 comments: false
 ---
