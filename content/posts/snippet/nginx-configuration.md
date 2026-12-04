@@ -1,5 +1,5 @@
 ---
-title: nginx配置参考
+title: nginx配置备忘
 description: nginx站点配置参考
 author: mxtao
 categories: ["snippet"]

@@ -154,13 +154,10 @@ iptables -t nat -F POSTROUTING
 iptables -t mangle -L PREROUTING --line-numbers | grep -E '^[[:digit:]]+[[:blank:]]+MARK'
 ```
 
-![数据链路图示](/images/snippet/iptables-command.png)
-
 ```mermaid
 ---
 title: 数据链路图示
 ---
-%%{init: {"flowchart": {"htmlLabels": false}} }%%
 flowchart TB
     subgraph 客户端链路
         direction TB

@@ -1,5 +1,5 @@
 ---
-title: 证书颁发脚本
+title: 颁发证书自动化
 description: 使用`openssl`基于现有CA颁发终端证书的bash脚本
 author: mxtao
 categories: ["snippet"]

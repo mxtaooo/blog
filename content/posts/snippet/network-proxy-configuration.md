@@ -1,6 +1,6 @@
 ---
-title: 代理配置
-description: 网络代理服务配置
+title: 网络代理服务配置
+description: 实现流量链路为`客户端 --> 入口节点 --> ... --> 出口节点 --> 目标站点`的网络代理服务
 author: mxtao
 categories: ["snippet"]
 tags: ["clash", "mihomo", "nginx", "xray"]

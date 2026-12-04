@@ -1,5 +1,6 @@
 ---
-title: nftables网络配置
+title: 网络防火墙配置
+description: nftables规则
 author: mxtao
 categories: ["snippet"]
 tags: ["nftables"]
