@@ -1,0 +1,48 @@
+---
+title: Spark应用开发入门教程 - 0.简要介绍
+date: 2020-02-20
+modified: 2026-12-04 12:30:00
+---
+
+Spark应用开发快速入门
+
+---
+
+大纲
+
+> 培训[附件](/attachments/SparkIntro.pptx)
+
+1. 环境准备
+
+   + [x] Windows
+     + [x] JDK
+     + [x] Scala SDK
+     + [x] Spark
+     + [x] IDEA
+   + [x] WSL / Linux
+     + [x] VSCode Remote
+
+2. Scala Language
+
+    Scala编程语言入门
+
+3. Spark开发
+
+   + [x] Spark简介 
+   + [x] Spark处理数据
+     + [x] Spark Core
+     + [x] Spark SQL
+   + [x] 开发一个Spark程序
+   + [x] 开发常见问题
+
+4. 实际开发的注意事项
+
+    主要公司自研平台和华为的平台
+
+5. 练手
+
+    几个练习
+
+---
+
+[Spark Release 3.0.0](https://spark.apache.org/releases/spark-release-3-0-0.html)

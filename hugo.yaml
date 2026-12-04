@@ -6,8 +6,13 @@ copyright: © [mxtao](mailto:mxtao@foxmail.com) · [CC BY-NC-SA 4.0](https://cre
 enableRobotsTXT: true
 enableEmoji: true
 
-mainsections: 
+mainsections:
   - posts
+
+taxonomies:
+  category: categories
+  tag: tags
+  series: series
 
 minify:
   disableXML: true
@@ -113,13 +118,15 @@ menu:
     pageRef: /links
     weight: 7
 
-## 将图片目录挂载到网站根，确保页面引用和本地文件编辑时都能正确读取图片
+## 将图片/附件目录挂载到网站根，确保页面引用和本地文件编辑时都能正确读取图片
 module:
   mounts:
   - source: static
     target: static
   - source: images
     target: static/images
+  - source: attachments
+    target: static/attachments
 
 markup:
   goldmark:
