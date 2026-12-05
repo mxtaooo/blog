@@ -33,7 +33,7 @@ jobs:
         submodules: true
         fetch-depth: 0
     - name: build website
-      run: HUGO_CANONIFYURLS=true hugo -b ${{ vars.GH_PAGES_BASEURL }} -DEF
+      run: hugo -b ${{ vars.GH_PAGES_BASEURL }} -DEF
     - name: upload artifact
       uses: actions/upload-pages-artifact@v4
       with:

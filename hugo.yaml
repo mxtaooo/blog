@@ -121,12 +121,12 @@ menu:
 ## 将图片/附件目录挂载到网站根，确保页面引用和本地文件编辑时都能正确读取图片
 module:
   mounts:
-  - source: static
-    target: static
-  - source: images
-    target: static/images
+  - source: assets
+    target: assets
   - source: attachments
-    target: static/attachments
+    target: assets/attachments
+  - source: images
+    target: assets/images
 
 markup:
   goldmark:
