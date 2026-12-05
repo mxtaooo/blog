@@ -27,7 +27,7 @@ jobs:
       with:
         hugo-version: latest
     - name: checkout source code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         ref: deploy
         submodules: true
