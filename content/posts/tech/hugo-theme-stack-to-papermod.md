@@ -3,6 +3,7 @@ title: 博客站主题模板迁移
 description: 站点主题由Stack迁移到PaperMod
 tags: ["Hugo"]
 date: 2026-12-04
+modified: 2026-12-05 14:00:00
 ---
 
 2025年初决定恢复个人博客站，记录整理过的知识内容，将散落在各个平台的内容整合起来。站点自身需求只是文本内容记录，必须支持公式和图表。由于许多年前[Hexo](https://hexo.io/zh-cn/)生成的站点早已下线，只剩仓库归档，且已丢失原始文章，只能从归档中找回文章内容；后期整理的大部分还能找回原始文章。本次决定尝试新的构架工具，经过简单调研，考虑到框架性能、流行程度、自动化支持、跨平台友好性、依赖复杂度、上手难度等多个维度，最终选用[Hugo](https://gohugo.io/)作为站点生成工具。
@@ -21,5 +22,6 @@ date: 2026-12-04
   + 2. `layouts/partials/extend_head.html`: 新增为文章页面引入图表渲染的相关资源，可以通过页面变量控制是否启用。
 3. 评论支持
   + 1. `layouts/partials/comments.html`: 配置giscus生成的资源代码片段。
+4. 同时支持根路径(`https://blog.mxtao.top/`)及子路径(`https://mxtaooo.github.io/blog/`)模式
 
 > 注: 按照官方文档等相关要求，图表支持的相关资源应当放入footer中延迟加载，但实际上PaperMod主题对于footer部分是`partialCached`方式渲染，这会导致页面变量无法正确读取，因此放入header资源中。可能存在的风险是mermaid资源提前加载完成，未能正确触发文章内容中的图表代码块渲染。
