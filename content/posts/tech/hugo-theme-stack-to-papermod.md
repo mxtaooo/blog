@@ -23,5 +23,8 @@ modified: 2026-12-05 14:00:00
 3. 评论支持
   + 1. `layouts/partials/comments.html`: 配置giscus生成的资源代码片段。
 4. 同时支持根路径(`https://blog.mxtao.top/`)及子路径(`https://mxtaooo.github.io/blog/`)模式
+5. 支持提示/警告块
+  + 1. `layouts/_markup/render-blockquote.html`: 支持常规块和提示/警告块。
+  + 2. `i18n/zh.yaml`: 自定义提示名称。
 
 > 注: 按照官方文档等相关要求，图表支持的相关资源应当放入footer中延迟加载，但实际上PaperMod主题对于footer部分是`partialCached`方式渲染，这会导致页面变量无法正确读取，因此放入header资源中。可能存在的风险是mermaid资源提前加载完成，未能正确触发文章内容中的图表代码块渲染。
