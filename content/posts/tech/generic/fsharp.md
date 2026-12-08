@@ -8,44 +8,47 @@ modified: 2026-12-08 14:00:00
 
 # F#泛型编程
 
+> [!TIP] 待办清理(2026-12)
+
 F#是.NET平台第一方函数式编程语言，其泛型能力及行为贯穿语言整体，本文倾向关注主要知识点。
 
 > [!NOTE]
 > 版本信息如下: \
 > 语言: [F# 10](https://learn.microsoft.com/en-us/dotnet/fsharp/whats-new/fsharp-10) \
 > 平台: [.NET 10 (LTS)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview)
-> -- 2026-12修订
+> > -- 2026-12修订
 
 > [!NOTE]
 > 版本信息如下: \
 > 语言: [F# 8](https://learn.microsoft.com/en-us/dotnet/fsharp/whats-new/fsharp-8) \
-> 平台: [.NET 8 (LTS)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-8/overview) \
-> -- 2025-06初稿
+> 平台: [.NET 8 (LTS)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-8/overview)
+> > -- 2025-06初稿
 
 > 其他文档: \
 > .NET支持策略: [.NET Support Policy](https://dotnet.microsoft.com/en-us/platform/support/policy) \
 > C#/F#随.NET一同发布/更新
 
 > [!NOTE] Online Playground
-> [TryFSharp](https://try.fsharp.org/) \
-> [Fable REPL](https://fable.io/repl/) \
-> ...
-> -- from [Use F# in the browser](https://fsharp.org/use/browser/)
+> + [TryFSharp](https://try.fsharp.org/)
+> + [Fable REPL](https://fable.io/repl/)
+> + ...
+> > -- from [Use F# in the browser](https://fsharp.org/use/browser/)
 
 ## 基本语法
 
 本节简要介绍泛型在F#中的基本使用。
 
-> 官方文档: \
-> [F# Language Reference](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/) \
-> [Generics](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/generics/) \
+> 官方文档:
+> + [F# Language Reference](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/)
+> + [Generics](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/generics/)
 > ...
 
 ### 泛型函数、泛型记录和泛型的可区分联合
 
-> 以下代码演示如何定义和使用泛型的函数、记录、可区分联合。其中后两者属于F#特色语言能力，其相关文档如下: \
-> [Records (F#)](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/records) \
-> [Discriminated Unions](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/discriminated-unions)
+> 以下代码演示如何定义和使用泛型的函数、记录、可区分联合。其中后两者属于F#特色语言能力。 \
+> 其相关文档如下:
+> + [Records (F#)](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/records)
+> + [Discriminated Unions](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/discriminated-unions)
 
 ```fsharp
 // ==========[定义泛型]==========
@@ -140,8 +143,8 @@ c.Method(1, 2.0) // 编译器自动推断类型，正常调用即可
 
 ### 自动泛化
 
-> 相关文档: \
-> [Automatic Generalization](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/generics/automatic-generalization)
+> 相关文档:
+> + [Automatic Generalization](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/generics/automatic-generalization)
 
 编译器对函数执行类型推断时，*尽可能*将参数类型确定为泛型，其整体表现*泛化*倾向。
 
@@ -165,9 +168,9 @@ max 1 2.0 |> ignore
 
 ### 静态解析类型参数
 
-> 相关文档: \
-> [Statically Resolved Type Parameters](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/generics/statically-resolved-type-parameters) \
-> [Extension members for SRTP constraints](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/generics/extension-member-constraints)
+> 相关文档:
+> + [Statically Resolved Type Parameters](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/generics/statically-resolved-type-parameters)
+> + [Extension members for SRTP constraints](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/generics/extension-member-constraints)
 
 SRTP是指在编译时执行类型替换，允许函数对没有共同接口或基类的不同类型调用同名成员或运算符。普通泛型在运行时存在，但SRTP仅在编译时存在，通过内联在调用处展开替换为具体类型的代码，无运行时开销(零成本抽象)。
 
@@ -213,7 +216,6 @@ print(B())
 > F#标准库(`FSharp.Core.Operators`)中，所有算术、位运算、数学函数及类型转换运算符均依赖*静态解析类型参数*定义，不加`inline`使用会触发默认类型回退(如回退为`int`或`float`)；所有结构化比较、判等及通用组合/管道运算符均依赖普通泛型定义，可以直接自动泛化。\
 > 观察以下代码讨论的场景。
 
-
 ```fsharp
 // `+`运算符自身是用`inline`和SRTP定义，核心要求是类型必须拥有静态的`op_Addition`成员
 
@@ -246,7 +248,8 @@ let p3 x = print x
 
 ## 泛型约束
 
-[Constraints](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/generics/constraints)
+> 官方文档:
+> + [Constraints](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/generics/constraints)
 
 F#具备种类丰富的泛型约束，此处对各种类型进行简要介绍。
 
@@ -376,7 +379,7 @@ F#语法中没有原生的类似`in`/`out`来声明协变和逆变的语法，�
 
 ### 协变
 
-> [Flexible Types](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/flexible-types)
+> + [Flexible Types](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/flexible-types)
 
 使用*灵活类型*来实现协变效果。\
 *灵活类型注释*表示该参数、变量或者值是与指定类型兼容。其语法为`#type`，功能上实际等效于泛型约束`'T when 'T :> type`。

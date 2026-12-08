@@ -7,17 +7,19 @@ date: 2026-12-07
 
 # C#泛型编程
 
+> [!TIP] 待办清理(2026-12)
+
 > [!NOTE]
 > 版本信息如下: \
 > 语言: [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) \
-> 平台: [.NET 10 (LTS)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview) \
-> -- 2026-12修订
+> 平台: [.NET 10 (LTS)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview)
+> > -- 2026-12修订
 
 > [!NOTE]
 > 版本信息如下: \
 > 语言: [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12) \
-> 平台: [.NET 8 (LTS)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-8/overview) \
-> -- 2025-06初稿
+> 平台: [.NET 8 (LTS)](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-8/overview)
+> > -- 2025-06初稿
 
 > 其他文档: \
 > .NET支持策略: [.NET Support Policy](https://dotnet.microsoft.com/en-us/platform/support/policy) \
@@ -30,7 +32,7 @@ date: 2026-12-07
 
 ### 泛型接口、泛型类和泛型方法
 
-> 如下代码演示了泛型接口、泛型类、泛型方法(实例方法及静态方法)的定义和调用。\
+> 如下代码演示了泛型接口、泛型类、泛型方法(实例方法及静态方法)的定义和调用。
 > + [Generic Classes (C# Programming Guide)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/generic-classes)
 > + [Generic Interfaces (C# Programming Guide)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/generic-interfaces)
 > + [Generic methods (C# programming guide)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/generic-methods)
@@ -211,7 +213,7 @@ singleton.Value = 1;
 singleton.Value = 1;
 ```
 
-> 事件本质上是特殊类型的委托。对两者的深入探讨请参考官网文档。、
+> 事件本质上是特殊类型的委托。对两者的深入探讨请参考官网文档。
 > + [Introduction to delegates](https://learn.microsoft.com/en-us/dotnet/csharp/delegates-overview)
 > + [Introduction to events](https://learn.microsoft.com/en-us/dotnet/csharp/events-overview)
 > + [Distinguishing Delegates and Events](https://learn.microsoft.com/en-us/dotnet/csharp/distinguish-delegates-events)
@@ -278,7 +280,7 @@ C#具备种类丰富的泛型约束，下方列表中对各种类型进行简要
 + `default`约束只能用于方法重写和显式实现接口方法场景，且不能与`struct`/`class`约束组合使用；
 + 反约束`allows ref struct`不能与`class`/`class?`约束组合使用，且必须跟在所有约束的后面。
 
-部分约束有如下注意事项。\
+部分约束有如下注意事项。
 + **使用`class`约束时避免使用比较操作符`==`/`!=`**。这组操作符只比较引用是否相等，不进行值比较。该行为不会因具体类型是否重载比较操作符而变化，因为编译时仅能得知类型是引用类型，必须调用对所有引用类型都合法有效的实现。若要在泛型代码中进行值比较，请使用`where T : IComparable<T>`或`where T : IEquatable<T>`约束并为实际类型实现相关接口。
 + 若类型参数没有任何约束(例如`SampleClass<T>{}`中的`T`)称为未绑定类型(unbounded type parameter)，应当遵循如下规则：
   + 不能使用比较操作符`==`/`!=`，因为不能保证实际类型支持该操作符；
@@ -375,7 +377,7 @@ public class B : A
 ```
 
 > 使用`T?`或注解形式的可为NULL声明且不存在`class`/`struct`约束时，编译器认为存在歧义，会默认添加`where T : default`约束，表示没有约束`class`/`struct`。\
-> 方法重写/实现接口时，必须声明`where T : default`约束，用来表示重写/实现的是不约束`class`/`struct`的方法。\
+> 方法重写/实现接口时，必须声明`where T : default`约束，用来表示重写/实现的是不约束`class`/`struct`的方法。
 
 #### 关于歧义
 
@@ -635,7 +637,7 @@ class Program
 
 ## 可变性
 
-> 官方文档:\ 
+> 官方文档:
 > 1. [Covariance and contravariance in generics](https://learn.microsoft.com/en-us/dotnet/standard/generics/covariance-and-contravariance)
 > 1. [Covariance and Contravariance (C#) - Overview](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/covariance-contravariance/)
 > 1. [Variance in Generic Interfaces (C#)](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/covariance-contravariance/variance-in-generic-interfaces)
