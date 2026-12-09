@@ -2,12 +2,13 @@
 title: C#泛型编程
 description: C#泛型编程，涉及基本语法、泛型可变性(协变逆变和不变)、泛型约束(上界和下界)
 tags: ["泛型", "C#"]
-date: 2026-12-07
+date: 2025-05-16
+modified: 2026-12-09 10:00:00
 ---
 
 # C#泛型编程
 
-> [!TIP] 待办清理(2026-12)
+> [!TIP] 🤣*知识债清偿计划* -- 2026-12
 
 > [!NOTE]
 > 版本信息如下: \
@@ -548,92 +549,9 @@ interface IAdditionSubtraction<T> where T : IAdditionSubtraction<T>
 + 不能在禁止使用`ref struct`的地方使用该类型，例如`static`字段
 + 实例可以使用`scoped`修饰符进行标记
 
-### F-Bound
+### F-Bounded
 
-F-Bound是一种泛型编程技巧，通常用于面向对象编程中，帮助在继承层次结构中实现类型自参的自引用。简单来说，是指通过继承某个类型的泛型类，子类可以返回类型自己。这个技巧在做流式接口设计、构建DSL或者处理复杂类型时非常有用。
-
-F-Bound通常用于实现以下模式：基类定义了一个泛型方法，该方法返回该类（或者子类）的类型。而子类继承基类时，能够实现这个方法并返回自己的类型。
-
-以下代码演示基本应用。
-
-```csharp
-using System;
-
-// 基类 Shape，使用 F-Bound 技巧
-public abstract class Shape<T> where T : Shape<T>
-{
-    // 一个设置颜色的方法，返回当前类型（T）本身
-    public T SetColor(string color)
-    {
-        Console.WriteLine($"Setting color to {color}");
-        return (T)this;  // 返回当前类型本身
-    }
-    // 计算形状的面积（可以在子类中实现具体的面积计算）
-    public abstract double GetArea();
-}
-
-// Circle 类，继承自 Shape<T>，并指定自己为 T
-public class Circle : Shape<Circle>
-{
-    public double Radius { get; set; }
-    public Circle(double radius)
-    {
-        Radius = radius;
-    }
-    public override double GetArea()
-    {
-        return Math.PI * Radius * Radius;
-    }
-    // 可以链式调用 SetColor 方法
-    public Circle SetRadius(double radius)
-    {
-        Radius = radius;
-        return this;
-    }
-}
-
-// Rectangle 类，继承自 Shape<T>，并指定自己为 T
-public class Rectangle : Shape<Rectangle>
-{
-    public double Width { get; set; }
-    public double Height { get; set; }
-    public Rectangle(double width, double height)
-    {
-        Width = width;
-        Height = height;
-    }
-    public override double GetArea()
-    {
-        return Width * Height;
-    }
-    // 可以链式调用 SetColor 方法
-    public Rectangle SetDimensions(double width, double height)
-    {
-        Width = width;
-        Height = height;
-        return this;
-    }
-}
-
-// 测试 F-Bound
-class Program
-{
-    static void Main(string[] args)
-    {
-        // 创建一个 Circle 对象，设置颜色和半径
-        Circle circle = new Circle(5);
-        circle.SetColor("Red")
-              .SetRadius(10);
-        Console.WriteLine($"Circle Area: {circle.GetArea()}");
-
-        // 创建一个 Rectangle 对象，设置颜色和尺寸
-        Rectangle rectangle = new Rectangle(4, 5);
-        rectangle.SetColor("Blue")
-                 .SetDimensions(6, 7);
-        Console.WriteLine($"Rectangle Area: {rectangle.GetArea()}");
-    }
-}
-```
+> C#作为设计完备的面向对象编程语言，具备*F-有界约束*实现能力，相关概念及C#实现已经整理到文章[F-Bounded Polymorphism](./f-bounded.md)中。
 
 ## 可变性
 

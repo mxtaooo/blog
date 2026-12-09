@@ -3,12 +3,12 @@ title: F#泛型编程
 description: F#泛型编程，涉及基本语法、泛型可变性(协变逆变和不变)、泛型约束(上界和下界)、高阶泛型
 tags: ["泛型", "F#"]
 date: 2026-12-07
-modified: 2026-12-08 14:00:00
+modified: 2026-12-09 10:00:00
 ---
 
 # F#泛型编程
 
-> [!TIP] 待办清理(2026-12)
+> [!TIP] 🤣*知识债清偿计划* -- 2026-12
 
 F#是.NET平台第一方函数式编程语言，其泛型能力及行为贯穿语言整体，本文倾向关注主要知识点。
 
@@ -338,38 +338,8 @@ type Class<'T,'U when 'T : equality and 'U : equality> =
     class end
 ```
 
-### F-Bound
-
-此处仅演示其基本应用，相关概念性内容请参考[C#泛型编程](./csharp.md)中的相关内容。
-
-```fsharp
-// F#不允许在定义点声明`'T :> Shape<'T>`
-[<AbstractClass>]
-type Shape<'T>() =
-    member this.SetColor(color: string): 'T =
-        printfn "Setting color to %s" color
-        // 强制类型转换(T)this，先上转为`obj`再下转`'T`
-        this :> obj :?> 'T
-    abstract member GetArea: unit -> double
-
-type Circle(radius: double) =
-    inherit Shape<Circle>()
-    member val Radius = radius with get, set
-    override this.GetArea() =
-        Math.PI * this.Radius * this.Radius
-    // 用于支持链式调用
-    member this.SetRadius(newRadius: double) =
-        this.Radius <- newRadius
-        this
-
-// 限制类型的调用点声明约束
-let op1<'T when 'T :> Shape<'T>> (s: 'T): double =
-    s.SetColor("blue").GetArea()
-
-// 限制成员的调用点声明约束(SRTP场景)
-let inline op2<'T when 'T : (member SetColor: string -> 'T) and 'T : (member GetArea: unit -> double)> (s: 'T) : double =
-    s.SetColor("blue").GetArea()
-```
+> [!NOTE] F-Bounded
+> F#具备*F-有界约束*实现能力，相关概念及F#实现请参考文章[F-Bounded Polymorphism](./f-bounded.md)中的相关内容
 
 ## 可变性
 
