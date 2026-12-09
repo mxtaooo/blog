@@ -1,5 +1,5 @@
 ---
-title: Higher Kinded Type - 高阶类类型
+title: Higher-Kinded Type
 tags: ["泛型", "HKT", "Haskell", "Scala"]
 date: 2020-05-28
 math: true
