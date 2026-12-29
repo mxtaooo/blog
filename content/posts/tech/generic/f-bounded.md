@@ -1,7 +1,8 @@
 ---
 title: F-Bounded Polymorphism
-tags: ["泛型", "F-Bounded", "C#", "F#"]
+tags: ["泛型", "F-Bounded", "C#", "F#", "Java"]
 date: 2026-12-09
+modified: 2026-12-29 15:45:00
 ---
 
 # F-Bounded Polymorphism
@@ -155,10 +156,7 @@ class Program
         PrintShape(rectangle);
     }
 }
-
 ```
-
-
 
 ## F#
 
@@ -222,4 +220,100 @@ let inline printShapeSRTP<'T when 'T: (member Color: string) and 'T: (member Set
     printfn "Color: %s; Area: %f" s.Color (s.GetArea())
 
 printShapeSRTP c
+```
+
+## Java
+
+```java
+// 1. 定义抽象基类，使用递归泛型 <T extends Shape<T>> 实现 F-Bounded 约束
+abstract class Shape<T extends Shape<T>> {
+    private String color;
+
+    public String getColor() {
+        return color;
+    }
+
+    // 消除编译器警告
+    @SuppressWarnings("unchecked")
+    public T setColor(String color) {
+        System.out.println("setting color: " + color);
+        this.color = color;
+        // 由于类型擦除的存在，此处会触发编译器警告：未经检查的强制转换
+        return (T) this;
+    }
+
+    public abstract double getArea();
+}
+
+// 2. 继承抽象基类实现具体类 Circle
+class Circle extends Shape<Circle> {
+    private double radius;
+
+    public Circle(double radius) {
+        this.radius = radius;
+    }
+
+    public double getRadius() {
+        return radius;
+    }
+
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+
+    // 支持链式调用
+    public Circle setRadius(double radius) {
+        this.radius = radius;
+        return this;
+    }
+}
+
+// 3. 继承抽象基类实现具体类 Rectangle
+class Rectangle extends Shape<Rectangle> {
+    private double width;
+    private double height;
+
+    public Rectangle(double width, double height) {
+        this.width = width;
+        this.height = height;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public double getHeight() {
+        return height;
+    }
+
+    @Override
+    public double getArea() {
+        return width * height;
+    }
+
+    public Rectangle setDimensions(double width, double height) {
+        this.width = width;
+        this.height = height;
+        return this;
+    }
+}
+
+// 4. 测试 F-Bounded 约束
+public class Main {
+    // 泛型方法同样使用 <T extends Shape<T>> 约束
+    public static <T extends Shape<T>> void printShape(T shape) {
+        System.out.printf("Color: %s; Area: %f%n", shape.getColor(), shape.getArea());
+    }
+
+    public static void main(String[] args) {
+        Circle circle = new Circle(5);
+        circle.setColor("Red").setRadius(10);
+        printShape(circle);
+
+        Rectangle rectangle = new Rectangle(4, 5);
+        rectangle.setColor("Blue").setDimensions(6, 7);
+        printShape(rectangle);
+    }
+}
 ```
