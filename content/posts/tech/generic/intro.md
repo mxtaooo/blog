@@ -20,7 +20,7 @@ modified: 2026-12-09 10:00:00
 + [ ] TypeScript
 
 某些特定内容以专题形式记录，规划以下主题。
-+ [x] [F-Bounded Polymorphism](./f-bounded.md) (2026-12)
-+ [x] [Higher-Kinded Type](./higher-kinded-type.md) (2020-05)
-+ [ ] Higher-Ranked Type
-+ [ ] Variance
++ [x] [F-有界多态 / F-Bounded Polymorphism](./f-bounded.md) (2026-12)
++ [x] [高阶类型 / Higher-Kinded Type](./higher-kinded-type.md) (2020-05)
++ [ ] 高阶秩类型 / Higher-Ranked Type
++ [ ] 可变性 / Variance
