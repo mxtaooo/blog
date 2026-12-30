@@ -1,8 +1,8 @@
 ---
 title: F-Bounded Polymorphism
-tags: ["泛型", "F-Bounded", "C#", "F#", "Java"]
+tags: ["泛型", "F-Bounded", "C#", "F#", "Java", "Python"]
 date: 2026-12-09
-modified: 2026-12-29 15:45:00
+modified: 2026-12-30 12:50:00
 ---
 
 # F-Bounded Polymorphism
@@ -316,4 +316,110 @@ public class Main {
         printShape(rectangle);
     }
 }
+```
+
+## Python
+
+> 标准F-Bounded实现
+
+```python
+from abc import ABC, abstractmethod
+import math
+from typing import cast
+
+# 1. 定义抽象基类，使用 F-Bounded 约束 [T: Shape[T]]
+class Shape[T: Shape[T]](ABC):
+    def __init__(self) -> None:
+        self.color: str = ""
+
+    def set_color(self, color: str) -> T:
+        print(f"setting color: {color}")
+        self.color = color
+        # 静态检查器无法在基类内部确信 self 一定是子类 T，因此需要 cast(T, self)
+        return cast(T, self)
+
+    @abstractmethod
+    def get_area(self) -> float: ...
+
+# 2. 继承抽象基类，将自身作为泛型参数传入
+class Circle(Shape["Circle"]):
+    def __init__(self, radius: float) -> None:
+        super().__init__()
+        self.radius = radius
+
+    def get_area(self) -> float:
+        return math.pi * self.radius * self.radius
+
+    def set_radius(self, radius: float) -> "Circle":
+        self.radius = radius
+        return self
+
+class Rectangle(Shape["Rectangle"]):
+    def __init__(self, width: float, height: float) -> None:
+        super().__init__()
+        self.width = width
+        self.height = height
+
+    def get_area(self) -> float:
+        return self.width * self.height
+
+    def set_dimensions(self, width: float, height: float) -> "Rectangle":
+        self.width = width
+        self.height = height
+        return self
+
+# 3. 泛型处理函数，同样加上 F-Bounded 约束
+def print_shape[T: Shape[T]](shape: T) -> None:
+    print(f"Color: {shape.color}; Area: {shape.get_area():.2f}")
+
+# 测试运行
+circle = Circle(5)
+circle.set_color("Red").set_radius(10)  # 链式调用完全类型安全
+print_shape(circle)
+
+rectangle = Rectangle(4, 5)
+rectangle.set_color("Blue").set_dimensions(6, 7)
+print_shape(rectangle)
+```
+
+> 基于自引用的简化实现 \
+> 在C#和Java中，F-Bounded很大一部分用途是为了解决*父类方法返回子类自身类型(链式调用)*，因为这些语言早期没有原生`Self`类型。
+
+```python
+from abc import ABC, abstractmethod
+import math
+from typing import Self
+
+# 基类无需泛型参数，直接返回 Self
+class Shape(ABC):
+    def __init__(self) -> None:
+        self.color: str = ""
+
+    def set_color(self, color: str) -> Self:
+        print(f"setting color: {color}")
+        self.color = color
+        return self  # 无需 cast，类型检查器原生理解 Self 就是当前调用者子类
+
+    @abstractmethod
+    def get_area(self) -> float: ...
+
+class Circle(Shape):
+    def __init__(self, radius: float) -> None:
+        super().__init__()
+        self.radius = radius
+
+    def get_area(self) -> float:
+        return math.pi * self.radius * self.radius
+
+    def set_radius(self, radius: float) -> Self:
+        self.radius = radius
+        return self
+
+# 普通函数直接接收基类 Shape 即可
+def print_shape(shape: Shape) -> None:
+    print(f"Color: {shape.color}; Area: {shape.get_area():.2f}")
+
+circle = Circle(5)
+circle.set_color("Red").set_radius(10)  # 推断为Circle
+print_shape(circle)
 ```
