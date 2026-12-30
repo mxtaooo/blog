@@ -98,7 +98,7 @@ class Util {
   + 调用点：字段、变量、方法参数
 
 > [!NOTE] F-Bounded
-> Java具备*F-有界约束*实现能力，相关概念及F#实现请参考文章[F-Bounded Polymorphism](./f-bounded.md)中的相关内容
+> Java具备*F-有界约束*实现能力，相关概念及实现请参考文章[F-Bounded Polymorphism](./f-bounded.md)中的相关内容
 
 ### 泛型约束的限制
 
