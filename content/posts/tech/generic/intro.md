@@ -15,8 +15,8 @@ modified: 2026-12-09 10:00:00
 + [x] [C#](./csharp.md) (2025-05初稿 2026-12修订)
 + [x] [F#](./fsharp.md) (2026-12)
 + [x] [Java](./java.md) (2026-12)
-+ [ ] Scala
-+ [ ] Python
++ [x] [Scala](./scala.md) (2026-12)
++ [x] [Python](./python.md) (2026-12)
 + [ ] TypeScript
 
 某些特定内容以专题形式记录，规划以下主题。
