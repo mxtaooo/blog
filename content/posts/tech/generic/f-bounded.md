@@ -1,8 +1,8 @@
 ---
 title: F-Bounded Polymorphism
-tags: ["泛型", "F-Bounded", "C#", "F#", "Java", "Python"]
+tags: ["泛型", "F-Bounded", "C#", "F#", "Java", "Scala", "Python"]
 date: 2026-12-09
-modified: 2026-12-30 12:50:00
+modified: 2026-12-31 13:45:00
 ---
 
 # F-Bounded Polymorphism
@@ -315,6 +315,76 @@ public class Main {
         rectangle.setColor("Blue").setDimensions(6, 7);
         printShape(rectangle);
     }
+}
+```
+
+## Scala
+
+```scala
+// 1. 定义抽象基类，使用递归泛型实现 F-Bounded 约束
+abstract class Shape[T <: Shape[T]] {
+  private var color: String = _
+
+  def getColor: String = color
+
+  def setColor(color: String): T = {
+    println(s"setting color: $color")
+    this.color = color
+    this.asInstanceOf[T]
+  }
+
+  def getArea: Double
+}
+
+// 2. 继承抽象基类实现具体类 Circle
+final class Circle(private var radius: Double)
+    extends Shape[Circle] {
+
+  def getRadius: Double = radius
+
+  override def getArea: Double =
+    math.Pi * radius * radius
+
+  def setRadius(radius: Double): Circle = {
+    this.radius = radius
+    this
+  }
+}
+
+// 3. 继承抽象基类实现具体类 Rectangle
+final class Rectangle(
+    private var width: Double,
+    private var height: Double
+) extends Shape[Rectangle] {
+
+  def getWidth: Double = width
+  def getHeight: Double = height
+
+  override def getArea: Double =
+    width * height
+
+  def setDimensions(width: Double, height: Double): Rectangle = {
+    this.width = width
+    this.height = height
+    this
+  }
+}
+
+// 4. 测试 F-Bounded 约束
+object Main {
+  // 泛型方法同样使用约束
+  def printShape[T <: Shape[T]](shape: T): Unit =
+    println(f"Color: ${shape.getColor}; Area: ${shape.getArea}%f")
+
+  def main(args: Array[String]): Unit = {
+    val circle = new Circle(5)
+    circle.setColor("Red").setRadius(10)
+    printShape(circle)
+
+    val rectangle = new Rectangle(4, 5)
+    rectangle.setColor("Blue").setDimensions(6, 7)
+    printShape(rectangle)
+  }
 }
 ```
 
