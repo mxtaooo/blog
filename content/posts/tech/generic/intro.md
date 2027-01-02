@@ -23,4 +23,4 @@ modified: 2026-12-09 10:00:00
 + [x] [F-有界多态 / F-Bounded Polymorphism](./f-bounded.md) (2026-12)
 + [x] [高阶类型 / Higher-Kinded Type](./higher-kinded-type.md) (2020-05)
 + [ ] 高阶秩类型 / Higher-Ranked Type
-+ [ ] 可变性 / Variance
++ [x] [可变性 / Variance](./variance.md) (2027-01)
