@@ -21,6 +21,8 @@ date: 2027-01-02
 
 > 在范畴论的*Functoriality - 函子性*章节中简要提及*协变与逆变函子*等内容，从更抽象的角度探讨协变和逆变。
 
+## 编程语言中的应用
+
 关于可变性声明，有的语言是自动推导(例如Python)，有的是允许定义点声明(例如C#、Kotlin、Scala)，有些是调用点声明(例如Java、Kotlin)。\
 此处简要介绍相关语法，详细内容参阅语言专题。
 
@@ -30,4 +32,4 @@ date: 2027-01-02
 | [F#](./fsharp.md) | - | - | - | - | 原生不支持，可模拟实现部分能力 |
 | [Java](./java.md) | `? extends T` | `? super T` | 调用点 | `Supplier<? extends T>`/`Consumer<? super T>` | 数组协变(历史遗留缺陷) |
 | [Python](./python.md) | `T_co = TypeVar("T_co", covariant=True)` | `T_contra = TypeVar("T_contra", contravariant=True)` | 定义点 | - | 3.12+*自动推导*，不再显式声明 |
-| [Scala](./scala.md) | `+T` | `-T` | 声明点 | `Functio[-T, +R]` | 集合库大量应用 |
+| [Scala](./scala.md) | `+T` | `-T` | 声明点 | `Function[-T, +R]` | 集合库大量应用 |
